@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="高校受験をまとめて管理する、クラウド同期型の学習ダッシュボード。端末をまたいでリアルタイムにデータを共有します。" />
+  <title>EXAM OS — 受験コマンドセンター</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ============ Auth screen (login / signup / reset / recovery) ============ -->
+  <div class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">E</span>
+        <div class="auth-brand-copy">EXAM<span class="brand-light">OS</span><small>ADMISSION COMMAND CENTER · CLOUD SYNC</small></div>
+      </div>
+      <div class="auth-status" id="authStatus" role="alert" hidden></div>
+
+      <section class="auth-panel" id="authLogin">
+        <div class="auth-heading">
+          <div class="eyebrow">CLOUD SYNC</div>
+          <h1>ログイン</h1>
+          <p>同じアカウントで、Mac・Windows・iPhoneのデータがリアルタイムに同期されます。</p>
+        </div>
+        <form id="loginForm" class="form-stack" novalidate>
+          <label class="form-label">メールアドレス
+            <input class="field" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+          </label>
+          <label class="form-label">パスワード
+            <input class="field" type="password" name="password" autocomplete="current-password" required placeholder="6文字以上" />
+          </label>
+          <button class="primary-button auth-submit" type="submit">ログイン</button>
+        </form>
+        <div class="auth-links">
+          <button class="text-link" type="button" data-auth-switch="signup">新規登録はこちら</button>
+          <button class="text-link" type="button" data-auth-switch="reset">パスワードを忘れた方</button>
+        </div>
+      </section>
+
+      <section class="auth-panel" id="authSignup" hidden>
+        <div class="auth-heading">
+          <div class="eyebrow">CREATE ACCOUNT</div>
+          <h1>新規登録</h1>
+          <p>メールアドレスとパスワードでアカウントを作成します。確認メールが届く場合があります。</p>
+        </div>
+        <form id="signupForm" class="form-stack" novalidate>
+          <label class="form-label">メールアドレス
+            <input class="field" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+          </label>
+          <label class="form-label">パスワード（6文字以上）
+            <input class="field" type="password" name="password" autocomplete="new-password" minlength="6" required placeholder="6文字以上" />
+          </label>
+          <label class="form-label">パスワード（確認）
+            <input class="field" type="password" name="confirm" autocomplete="new-password" minlength="6" required placeholder="もう一度入力" />
+          </label>
+          <button class="primary-button auth-submit" type="submit">アカウントを作成</button>
+        </form>
+        <div class="auth-links">
+          <button class="text-link" type="button" data-auth-switch="login">ログインに戻る</button>
+        </div>
+      </section>
+
+      <section class="auth-panel" id="authReset" hidden>
+        <div class="auth-heading">
+          <div class="eyebrow">PASSWORD RESET</div>
+          <h1>パスワードを再設定</h1>
+          <p>登録したメールアドレスに、パスワード再設定用のリンクを送信します。</p>
+        </div>
+        <form id="resetForm" class="form-stack" novalidate>
+          <label class="form-label">メールアドレス
+            <input class="field" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+          </label>
+          <button class="primary-button auth-submit" type="submit">リセットメールを送信</button>
+        </form>
+        <div class="auth-links">
+          <button class="text-link" type="button" data-auth-switch="login">ログインに戻る</button>
+        </div>
+      </section>
+
+      <section class="auth-panel" id="authRecovery" hidden>
+        <div class="auth-heading">
+          <div class="eyebrow">PASSWORD RECOVERY</div>
+          <h1>新しいパスワードを設定</h1>
+          <p>リカバリーリンクを確認しました。新しいパスワードを入力して変更してください。</p>
+        </div>
+        <form id="recoveryForm" class="form-stack" novalidate>
+          <label class="form-label">新しいパスワード（6文字以上）
+            <input class="field" type="password" name="password" autocomplete="new-password" minlength="6" required placeholder="6文字以上" />
+          </label>
+          <label class="form-label">新しいパスワード（確認）
+            <input class="field" type="password" name="confirm" autocomplete="new-password" minlength="6" required placeholder="もう一度入力" />
+          </label>
+          <button class="primary-button auth-submit" type="submit">パスワードを変更</button>
+        </form>
+        <div class="auth-links">
+          <button class="text-link" type="button" data-auth-switch="login">ログインに戻る</button>
+        </div>
+      </section>
+    </div>
+    <div class="auth-foot">SUPABASE AUTH · POSTGRES · REALTIME</div>
+  </div>
+
+  <!-- ============ App shell ============ -->
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">E</span><span>EXAM<span class="brand-light">OS</span><small>ADMISSION COMMAND CENTER</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="メインナビゲーション">
+        <a class="nav-item active" href="#home" data-view="home"><span class="nav-icon">◈</span>ダッシュボード</a>
+        <a class="nav-item" href="#calendar" data-view="calendar"><span class="nav-icon">▦</span>カレンダー</a>
+        <a class="nav-item" href="#study" data-view="study"><span class="nav-icon">◉</span>学習トラッカー</a>
+        <a class="nav-item" href="#exams" data-view="exams"><span class="nav-icon">⌁</span>模試分析</a>
+        <a class="nav-item" href="#schools" data-view="schools"><span class="nav-icon">⌂</span>志望校</a>
+        <a class="nav-item" href="#weaknesses" data-view="weaknesses"><span class="nav-icon">✳</span>弱点ノート</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="system-card"><span class="live-dot"></span><span>SYSTEM ONLINE</span><span class="system-version">v2.0</span></div><div class="storage-note" id="storageNote"><span>◌</span> クラウドに自動保存</div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">E</span> EXAM OS</div>
+        <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-slash">/</span><strong id="pageLabel">COMMAND CENTER</strong></div>
+        <div class="top-actions">
+          <button class="sync-indicator" id="syncIndicator" type="button" data-state="syncing" title="クラウド同期状態（クリックで今すぐ同期）" aria-label="クラウド同期状態">
+            <span class="sync-dot" aria-hidden="true"></span><span class="sync-text" id="syncText">同期中…</span><span class="sync-time" id="syncTime"></span>
+          </button>
+          <span class="today-chip" id="topDate"></span>
+          <button class="icon-button" id="quickAdd" aria-label="予定を追加" title="予定を追加">＋</button>
+          <button class="account-button" id="accountButton" type="button" aria-label="アカウント設定" title="アカウント設定">
+            <span class="account-avatar" id="accountAvatar">U</span><span class="account-email" id="accountEmail">—</span>
+          </button>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <div class="migration-banner" id="migrationBanner" hidden>
+          <div>◈ この端末に旧EXAM OSのローカルデータがあります（<span id="migrationBannerSummary"></span>）。</div>
+          <div class="banner-actions">
+            <button class="secondary-button" type="button" data-action="open-migration">クラウドへ移行</button>
+            <button class="mini-button" type="button" data-action="dismiss-migration" aria-label="通知を閉じる" title="あとで">×</button>
+          </div>
+        </div>
+        <div id="pageContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Supabase JS v2 (CDN, no build step required) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
